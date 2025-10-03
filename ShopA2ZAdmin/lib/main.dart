@@ -1,0 +1,142 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import 'package:shop_a2z_admin/pages/add_telescope_page.dart';
+import 'package:shop_a2z_admin/pages/brand_page.dart';
+import 'package:shop_a2z_admin/pages/dashboard_page.dart';
+import 'package:shop_a2z_admin/pages/description_page.dart';
+import 'package:shop_a2z_admin/pages/order_details_Page.dart';
+import 'package:shop_a2z_admin/pages/order_page.dart';
+import 'package:shop_a2z_admin/pages/report_page.dart';
+import 'package:shop_a2z_admin/pages/telescope_details_page.dart';
+import 'package:shop_a2z_admin/pages/user_list_page.dart';
+import 'package:shop_a2z_admin/pages/view_telescope_page.dart';
+import 'package:shop_a2z_admin/providers/order_provider.dart';
+import 'package:shop_a2z_admin/providers/telescope_provider.dart';
+import 'package:shop_a2z_admin/providers/user_provider.dart';
+import 'auth/auth_service.dart';
+import 'firebase_options.dart';
+import 'pages/login_page.dart';
+
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  // If you're going to use other Firebase services in the background, such as Firestore,
+  // make sure you call `initializeApp` before using other Firebase services.
+  if(message.notification != null) {
+    print('You have a notification: ${message.notification!.title}');
+  }
+  print('Data: ${message.data['value']}');
+}
+
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  await FirebaseMessaging.instance.subscribeToTopic('order');
+  runApp(MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => TelescopeProvider()),
+        ChangeNotifierProvider(create: (context) => OrderProvider()),
+        ChangeNotifierProvider(create: (context) => UserProvider()),
+      ],
+      child: MyApp()));
+}
+
+class MyApp extends StatelessWidget {
+  MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
+      title: 'Flutter Demo',
+      builder: EasyLoading.init(),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
+      ),
+      routerConfig: _router,
+    );
+  }
+
+  final _router = GoRouter(
+    initialLocation: DashboardPage.routeName,
+    redirect: (context, state) {
+      if(AuthService.currentUser == null) {
+        return LoginPage.routeName;
+      }
+      return null;
+    },
+    routes: [
+      GoRoute(
+        name: DashboardPage.routeName,
+        path: DashboardPage.routeName,
+        builder: (context, state) => const DashboardPage(),
+        routes: [
+          GoRoute(
+            name: AddTelescopePage.routeName,
+            path: AddTelescopePage.routeName,
+            builder: (context, state) => const AddTelescopePage(),
+          ),
+          GoRoute(
+            name: ViewTelescopePage.routeName,
+            path: ViewTelescopePage.routeName,
+            builder: (context, state) => const ViewTelescopePage(),
+            routes: [
+              GoRoute(
+                name: TelescopeDetailsPage.routeName,
+                path: TelescopeDetailsPage.routeName,
+                builder: (context, state) => TelescopeDetailsPage(id: state.extra! as String,),
+                routes: [
+                  GoRoute(
+                    name: DescriptionPage.routeName,
+                    path: DescriptionPage.routeName,
+                    builder: (context, state) => DescriptionPage(id: state.extra! as String,),
+                  ),
+                ]
+              ),
+            ]
+          ),
+          GoRoute(
+            name: BrandPage.routeName,
+            path: BrandPage.routeName,
+            builder: (context, state) => const BrandPage(),
+          ),
+          GoRoute(
+            name: UserListPage.routeName,
+            path: UserListPage.routeName,
+            builder: (context, state) => const UserListPage(),
+          ),
+          GoRoute(
+            name: OrderPage.routeName,
+            path: OrderPage.routeName,
+            builder: (context, state) => const OrderPage(),
+            routes: [
+              GoRoute(
+                name: OrderDetailsPage.routeName,
+                path: OrderDetailsPage.routeName,
+                builder: (context, state) => OrderDetailsPage(orderId: state.extra! as String,),
+              ),
+            ]
+          ),
+          GoRoute(
+            name: ReportPage.routeName,
+            path: ReportPage.routeName,
+            builder: (context, state) => const ReportPage(),
+          ),
+        ],
+      ),
+      GoRoute(
+        name: LoginPage.routeName,
+        path: LoginPage.routeName,
+        builder: (context, state) => const LoginPage(),
+      ),
+    ]
+  );
+}

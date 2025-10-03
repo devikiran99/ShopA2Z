@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "301916893801",
+    "project_id": "shopa2z-70ed9",
+    "storage_bucket": "shopa2z-70ed9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:301916893801:android:259b3b2ff805f9ca4928f8",
+        "android_client_info": {
+          "package_name": "com.devikiran.shop_a2z_admin"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "301916893801-298r4c4igpd2htedpq9q4l8br1stiafq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUzuZM6gXYgm8z4EPuXLjh086mQbb-Ixo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "301916893801-298r4c4igpd2htedpq9q4l8br1stiafq.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "301916893801-9r0kd5i76urqbhaj9f1194rons1s3r87.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.devikiran.shopA2zAdmin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:301916893801:android:d377615d13c14add4928f8",
+        "android_client_info": {
+          "package_name": "com.devikiran.shop_a2z_user"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "301916893801-tutckfafl9h42eh907kin0kodef49tlp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.devikiran.shop_a2z_user",
+            "certificate_hash": "1ef4f7325bb22e97e702e15678d96114ee684c53"
+          }
+        },
+        {
+          "client_id": "301916893801-298r4c4igpd2htedpq9q4l8br1stiafq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUzuZM6gXYgm8z4EPuXLjh086mQbb-Ixo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "301916893801-298r4c4igpd2htedpq9q4l8br1stiafq.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "301916893801-9r0kd5i76urqbhaj9f1194rons1s3r87.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.devikiran.shopA2zAdmin"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

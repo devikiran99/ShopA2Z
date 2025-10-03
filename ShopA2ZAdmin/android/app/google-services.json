@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "301916893801",
+    "project_id": "shopa2z-70ed9",
+    "storage_bucket": "shopa2z-70ed9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:301916893801:android:259b3b2ff805f9ca4928f8",
+        "android_client_info": {
+          "package_name": "com.devikiran.shop_a2z_admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUzuZM6gXYgm8z4EPuXLjh086mQbb-Ixo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
